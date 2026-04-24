@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hirly — AI-powered job aggregation platform. Scrape jobs from LinkedIn, Internshala & more. One-click apply with resume matching.">
+  <title>Hirly — AI Job Aggregator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- ═══════════ NAVBAR ═══════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">⬡</span>
+        <span class="logo-text">Hirly</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#hero" class="nav-link active" data-section="hero">Home</a>
+        <a href="#features" class="nav-link" data-section="features">Features</a>
+        <a href="#jobs" class="nav-link" data-section="jobs">Jobs</a>
+        <a href="#resume" class="nav-link" data-section="resume">Resume</a>
+        <a href="#tracker" class="nav-link" data-section="tracker">Tracker</a>
+        <a href="#architecture" class="nav-link" data-section="architecture">Architecture</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-ghost" id="loginBtn">Log In</button>
+        <button class="btn btn-primary" id="signupBtn">Get Started</button>
+      </div>
+      <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>Powered by LangGraph Multi-Agent AI</span>
+      </div>
+      <h1 class="hero-title">
+        Every Job.<br>
+        <span class="gradient-text">One Platform.</span><br>
+        Zero Effort.
+      </h1>
+      <p class="hero-subtitle">
+        AI agents scrape LinkedIn, Internshala, Naukri & more every 6 hours. 
+        Your resume is matched, forms are pre-filled — you just click <strong>Apply</strong>.
+      </p>
+      <div class="hero-cta">
+        <button class="btn btn-primary btn-lg" id="heroGetStarted">
+          <span>Start Free</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn btn-outline btn-lg" id="heroDemo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span>Watch Demo</span>
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-target="12400">0</span><span class="stat-label">Jobs Scraped</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="340">0</span><span class="stat-label">Auto-Applied</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="98">0</span><span class="stat-label">Match Accuracy %</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="agent-flow">
+        <div class="agent-node scraper-node" data-label="Scraper Agents">
+          <div class="node-icon">🔍</div>
+          <div class="node-sources">
+            <span class="source-pill linkedin">LinkedIn</span>
+            <span class="source-pill internshala">Internshala</span>
+            <span class="source-pill naukri">Naukri</span>
+          </div>
+        </div>
+        <div class="flow-arrow"><div class="arrow-pulse"></div></div>
+        <div class="agent-node processor-node" data-label="AI Processing">
+          <div class="node-icon">🧠</div>
+          <div class="node-tags">
+            <span>Parse JD</span>
+            <span>Match Resume</span>
+            <span>Rank</span>
+          </div>
+        </div>
+        <div class="flow-arrow"><div class="arrow-pulse delay-1"></div></div>
+        <div class="agent-node apply-node" data-label="Auto Apply">
+          <div class="node-icon">🚀</div>
+          <div class="node-status">
+            <span class="status-dot"></span>
+            <span>Pre-fill & Submit</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FEATURES ═══════════ -->
+  <section class="section features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Features</span>
+        <h2 class="section-title">Built for the <span class="gradient-text">modern job seeker</span></h2>
+        <p class="section-desc">Every feature is powered by AI agents that work 24/7 so you don't have to.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card feature-card-lg" id="featureMultiSource">
+          <div class="feature-icon-wrap teal"><div class="feature-icon">🌐</div></div>
+          <h3>Multi-Source Scraping</h3>
+          <p>LangGraph agents scrape LinkedIn, Internshala, Naukri, Indeed simultaneously. Deduplicated, structured, always fresh.</p>
+          <div class="feature-visual">
+            <div class="scrape-demo">
+              <div class="scrape-line" style="--delay:0s"><span class="src-badge lb">LinkedIn</span><span class="scrape-count">2,340 jobs</span></div>
+              <div class="scrape-line" style="--delay:0.2s"><span class="src-badge ib">Internshala</span><span class="scrape-count">1,870 internships</span></div>
+              <div class="scrape-line" style="--delay:0.4s"><span class="src-badge nb">Naukri</span><span class="scrape-count">3,200 jobs</span></div>
+              <div class="scrape-line" style="--delay:0.6s"><span class="src-badge ib2">Indeed</span><span class="scrape-count">4,990 jobs</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-card" id="featureResumeMatch">
+          <div class="feature-icon-wrap purple"><div class="feature-icon">📄</div></div>
+          <h3>Resume Matching</h3>
+          <p>Upload your resume. We embed it with OpenAI, run cosine similarity against every JD, and show your match score.</p>
+        </div>
+        <div class="feature-card" id="featureAutoApply">
+          <div class="feature-icon-wrap orange"><div class="feature-icon">⚡</div></div>
+          <h3>One-Click Apply</h3>
+          <p>Playwright agents open the job page, pre-fill forms with your profile. You review, confirm, done.</p>
+        </div>
+        <div class="feature-card" id="featureSkillGap">
+          <div class="feature-icon-wrap pink"><div class="feature-icon">📊</div></div>
+          <h3>Skill Gap Analysis</h3>
+          <p>See exactly what skills you're missing across your top matches. Get curated learning resources instantly.</p>
+        </div>
+        <div class="feature-card" id="featureRealtime">
+          <div class="feature-icon-wrap blue"><div class="feature-icon">🔔</div></div>
+          <h3>Real-Time Updates</h3>
+          <p>WebSocket-powered live feed. Watch jobs arrive, applications submit, and statuses change in real time.</p>
+        </div>
+        <div class="feature-card" id="featureTracker">
+          <div class="feature-icon-wrap green"><div class="feature-icon">📋</div></div>
+          <h3>Application Tracker</h3>
+          <p>Kanban-style board tracks every application from "Applied" to "Interview" to "Offer." Never lose track.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ JOB FEED ═══════════ -->
+  <section class="section job-feed" id="jobs">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Job Feed</span>
+        <h2 class="section-title">Your personalized <span class="gradient-text">job feed</span></h2>
+        <p class="section-desc">Filtered by your skills, ranked by match score, updated every 6 hours.</p>
+      </div>
+      <div class="feed-layout">
+        <aside class="feed-filters" id="feedFilters">
+          <h4 class="filter-title">Filters</h4>
+          <div class="filter-group">
+            <label class="filter-label">Job Type</label>
+            <div class="filter-chips">
+              <button class="chip active" data-filter="all">All</button>
+              <button class="chip" data-filter="fulltime">Full-time</button>
+              <button class="chip" data-filter="internship">Internship</button>
+              <button class="chip" data-filter="remote">Remote</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Source</label>
+            <div class="filter-chips">
+              <button class="chip active" data-filter="all">All</button>
+              <button class="chip" data-filter="linkedin">LinkedIn</button>
+              <button class="chip" data-filter="internshala">Internshala</button>
+              <button class="chip" data-filter="naukri">Naukri</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Match Score</label>
+            <div class="range-wrap">
+              <input type="range" min="0" max="100" value="60" class="range-input" id="matchRange">
+              <span class="range-val" id="rangeVal">60%+</span>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Skills</label>
+            <div class="skill-tags">
+              <span class="skill-tag active">Python</span>
+              <span class="skill-tag active">FastAPI</span>
+              <span class="skill-tag">React</span>
+              <span class="skill-tag">Docker</span>
+              <span class="skill-tag">LangChain</span>
+              <span class="skill-tag">PostgreSQL</span>
+            </div>
+          </div>
+        </aside>
+        <div class="feed-list" id="feedList">
+          <!-- Jobs injected by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ RESUME ═══════════ -->
+  <section class="section resume-section" id="resume">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Resume</span>
+        <h2 class="section-title">Upload → Parse → <span class="gradient-text">Match</span></h2>
+        <p class="section-desc">Drop your resume and watch AI extract your profile in seconds.</p>
+      </div>
+      <div class="resume-panel">
+        <div class="resume-left" id="resumeUploadArea">
+          <div class="upload-step">
+            <span class="step-label">1 — UPLOAD</span>
+            <div class="drop-zone" id="dropZone">
+              <div class="drop-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <h4>Drop PDF or DOCX</h4>
+              <p>or click to browse</p>
+              <input type="file" id="resumeFileInput" accept=".pdf,.docx" hidden>
+            </div>
+            <div class="upload-divider"><span>or</span></div>
+            <button class="btn btn-outline btn-full" id="linkedinUrlBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+              Paste LinkedIn URL
+            </button>
+          </div>
+        </div>
+        <div class="resume-right" id="resumeProfile">
+          <span class="step-label">2 — EXTRACTED PROFILE</span>
+          <div class="profile-header">
+            <div class="profile-avatar" id="profileAvatar">RS</div>
+            <div>
+              <h4 class="profile-name" id="profileName">Rahul Sharma</h4>
+              <p class="profile-meta" id="profileMeta">B.Tech CSE · NSUT Delhi · 2025</p>
+            </div>
+          </div>
+          <div class="profile-section">
+            <h5>SKILLS DETECTED</h5>
+            <div class="skill-pills" id="skillPills">
+              <span class="pill high">Python</span>
+              <span class="pill high">FastAPI</span>
+              <span class="pill high">React</span>
+              <span class="pill med">PostgreSQL</span>
+              <span class="pill med">Docker</span>
+              <span class="pill med">LangChain</span>
+              <span class="pill low">Git</span>
+              <span class="pill low">Linux</span>
+            </div>
+          </div>
+          <div class="profile-section">
+            <h5>EXPERIENCE</h5>
+            <div class="exp-list">
+              <div class="exp-item">
+                <span class="exp-title">SDE Intern · Razorpay</span>
+                <span class="exp-date">Jun–Aug 2024</span>
+              </div>
+              <div class="exp-item">
+                <span class="exp-title">Open source · FastAPI contrib</span>
+                <span class="exp-date">2023</span>
+              </div>
+            </div>
+          </div>
+          <div class="profile-section">
+            <h5>MATCH READINESS</h5>
+            <div class="readiness-bars">
+              <div class="readiness-row"><span>Backend</span><div class="bar"><div class="bar-fill" style="--w:88%"></div></div><span>88%</span></div>
+              <div class="readiness-row"><span>Frontend</span><div class="bar"><div class="bar-fill" style="--w:62%"></div></div><span>62%</span></div>
+              <div class="readiness-row"><span>ML / AI</span><div class="bar"><div class="bar-fill" style="--w:45%"></div></div><span>45%</span></div>
+              <div class="readiness-row"><span>DevOps</span><div class="bar"><div class="bar-fill" style="--w:38%"></div></div><span>38%</span></div>
+            </div>
+          </div>
+          <div class="gap-banner">
+            <span class="gap-icon">⚠️</span>
+            <span>Missing skills for top matches: <strong>Kubernetes, TypeScript, AWS</strong></span>
+          </div>
+          <button class="btn btn-primary btn-full" id="findMatchingBtn">Find matching jobs ↗</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ APPLICATION TRACKER ═══════════ -->
+  <section class="section tracker-section" id="tracker">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Tracker</span>
+        <h2 class="section-title">Track every <span class="gradient-text">application</span></h2>
+        <p class="section-desc">Kanban board with live WebSocket updates. Never lose track of where you stand.</p>
+      </div>
+      <div class="kanban" id="kanban">
+        <div class="kanban-col" data-status="applied">
+          <div class="kanban-col-header"><span class="kanban-dot applied"></span><h4>Applied</h4><span class="kanban-count">4</span></div>
+          <div class="kanban-cards" id="kanbanApplied"></div>
+        </div>
+        <div class="kanban-col" data-status="screening">
+          <div class="kanban-col-header"><span class="kanban-dot screening"></span><h4>Screening</h4><span class="kanban-count">2</span></div>
+          <div class="kanban-cards" id="kanbanScreening"></div>
+        </div>
+        <div class="kanban-col" data-status="interview">
+          <div class="kanban-col-header"><span class="kanban-dot interview"></span><h4>Interview</h4><span class="kanban-count">1</span></div>
+          <div class="kanban-cards" id="kanbanInterview"></div>
+        </div>
+        <div class="kanban-col" data-status="offer">
+          <div class="kanban-col-header"><span class="kanban-dot offer"></span><h4>Offer</h4><span class="kanban-count">1</span></div>
+          <div class="kanban-cards" id="kanbanOffer"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ ARCHITECTURE ═══════════ -->
+  <section class="section arch-section" id="architecture">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Architecture</span>
+        <h2 class="section-title">How the <span class="gradient-text">agents work</span></h2>
+        <p class="section-desc">A multi-layer LangGraph system with FastAPI orchestration, Celery workers, and pgvector search.</p>
+      </div>
+      <div class="arch-diagram">
+        <div class="arch-layer">
+          <div class="layer-label">DATA LAYER</div>
+          <div class="layer-nodes">
+            <div class="arch-node scraper"><span>🔍</span>LinkedIn<small>Playwright</small></div>
+            <div class="arch-node scraper"><span>🔍</span>Internshala<small>BeautifulSoup</small></div>
+            <div class="arch-node scraper"><span>🔍</span>Naukri / Indeed<small>Scrapy</small></div>
+            <div class="arch-node orchestrator"><span>🎯</span>Orchestrator<small>LangGraph StateGraph</small></div>
+          </div>
+        </div>
+        <div class="arch-arrow">▼</div>
+        <div class="arch-layer">
+          <div class="layer-label">AGENT LAYER</div>
+          <div class="layer-nodes">
+            <div class="arch-node agent"><span>🧠</span>Resume Matcher<small>OpenAI Embeds</small></div>
+            <div class="arch-node agent"><span>📝</span>JD Parser<small>LLM Function Calling</small></div>
+            <div class="arch-node agent"><span>🚀</span>Auto-Apply Agent<small>Playwright Browser</small></div>
+          </div>
+        </div>
+        <div class="arch-arrow">▼</div>
+        <div class="arch-layer">
+          <div class="layer-label">API LAYER</div>
+          <div class="layer-nodes">
+            <div class="arch-node api"><span>⚡</span>FastAPI<small>REST + WebSocket</small></div>
+            <div class="arch-node api"><span>📦</span>Celery + Redis<small>Task Queue</small></div>
+            <div class="arch-node api"><span>🗄️</span>PostgreSQL<small>pgvector</small></div>
+          </div>
+        </div>
+        <div class="arch-arrow">▼</div>
+        <div class="arch-layer">
+          <div class="layer-label">FRONTEND</div>
+          <div class="layer-nodes">
+            <div class="arch-node frontend"><span>🖥️</span>Next.js + React<small>shadcn/ui</small></div>
+            <div class="arch-node frontend"><span>🐳</span>Docker<small>Compose Stack</small></div>
+            <div class="arch-node frontend"><span>🔄</span>GitHub Actions<small>CI/CD Pipeline</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="tech-stack">
+        <h4>Tech Stack</h4>
+        <div class="tech-pills">
+          <span>LangGraph</span><span>LangChain</span><span>FastAPI</span><span>Celery</span><span>PostgreSQL</span>
+          <span>pgvector</span><span>Playwright</span><span>OpenAI</span><span>Docker</span><span>Redis</span>
+          <span>Next.js</span><span>React</span><span>GitHub Actions</span><span>LangSmith</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="logo-icon">⬡</span>
+          <span class="logo-text">Hirly</span>
+          <p>AI-powered job aggregation. Every listing. One platform. Zero effort.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Product</h5>
+          <a href="#features">Features</a><a href="#jobs">Job Feed</a><a href="#resume">Resume Parser</a><a href="#tracker">Tracker</a>
+        </div>
+        <div class="footer-col">
+          <h5>Developers</h5>
+          <a href="#">API Docs</a><a href="#">GitHub</a><a href="#">Architecture</a><a href="#">LangSmith</a>
+        </div>
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Hirly. Built with LangGraph + FastAPI.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════ APPLY MODAL ═══════════ -->
+  <div class="modal-overlay" id="applyModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalJobTitle">Apply — Software Engineer</h3>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-info">
+          <p class="modal-company" id="modalCompany">Google · Bangalore</p>
+          <div class="modal-status"><span class="status-dot active"></span>Auto-fill ready</div>
+        </div>
+        <form class="apply-form" id="applyForm">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" value="Rahul Sharma" id="applyName">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" value="rahul@example.com" id="applyEmail">
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" value="+91 98765 43210" id="applyPhone">
+          </div>
+          <div class="form-group">
+            <label>Resume</label>
+            <div class="file-attached"><span>📎</span> resume_rahul_2025.pdf</div>
+          </div>
+          <div class="form-group">
+            <label>Cover Letter <span class="optional">(AI-generated)</span></label>
+            <textarea rows="4" id="applyCover">Dear Hiring Manager, I am excited to apply for the Software Engineer position at Google. With my experience in Python, FastAPI, and distributed systems from my internship at Razorpay...</textarea>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="modalCancel">Cancel</button>
+        <button class="btn btn-primary" id="modalSubmit">
+          <span class="status-dot active"></span>
+          Submit Application
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
